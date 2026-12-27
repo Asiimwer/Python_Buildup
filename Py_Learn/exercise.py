@@ -1,11 +1,34 @@
-camel_case = input("Input word : ")
-new_format = ""
-for letter in camel_case:
-    if letter.isupper():
-        new_format += "_" + letter.lower()
-    else: 
-        new_format += letter
+FRUIT_CALORIES = {
+    "Apple": 130,
+    "Avocado": 50,
+    "Banana": 110,
+    "Cantaloupe": 50,
+    "Grapefruit": 60,
+    "Grapes": 90,
+    "Honeydew Melon": 50,
+    "Kiwifruit": 90,
+    "Lemon": 15,
+    "Lime": 20,
+    "Nectarine": 60,
+    "Peach": 60,
+    "Pear" :60 ,
+    "Pineapple" :50,
+    "Plums" :70,
+    " Strawberries" :50,
+    "Sweet Cherries" :100,
+    "Tangerine" :50,
+    "Watermelon" :80,
+}
 
-snake_case = new_format
-print(snake_case)
- 
+
+def main():
+    fruit = input("Item: ").strip()
+    calories = FRUIT_CALORIES.get(fruit.title())
+
+    if calories is not None:
+        print(f"Calories: {calories}")
+
+
+if __name__ == "__main__":
+    main()
+

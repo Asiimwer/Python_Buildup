@@ -57,3 +57,23 @@ def convert(time):
 
 if __name__ == "__main__":
         main()
+
+# Vending machine :
+
+insert = int(input("Insert Coin : "))
+price = 50
+print("Amount Owed : 50 ")
+if insert  in (5,10,25):
+    due = price - insert
+    while due > 0:
+          print(f"Amount due: {due}")
+          insert = int(input("Insert Coin : "))
+          due = due - insert
+          if due < 0:
+               print(f"Change Owed : {due*-1}")
+               
+          if due == 0:
+               print("Amount Due: 0")
+else : 
+      print("Amount due: 50")
+      insert = int(input("Insert coin : "))
