@@ -1,34 +1,27 @@
-FRUIT_CALORIES = {
-    "Apple": 130,
-    "Avocado": 50,
-    "Banana": 110,
-    "Cantaloupe": 50,
-    "Grapefruit": 60,
-    "Grapes": 90,
-    "Honeydew Melon": 50,
-    "Kiwifruit": 90,
-    "Lemon": 15,
-    "Lime": 20,
-    "Nectarine": 60,
-    "Peach": 60,
-    "Pear" :60 ,
-    "Pineapple" :50,
-    "Plums" :70,
-    " Strawberries" :50,
-    "Sweet Cherries" :100,
-    "Tangerine" :50,
-    "Watermelon" :80,
-}
-
-
 def main():
-    fruit = input("Item: ").strip()
-    calories = FRUIT_CALORIES.get(fruit.title())
+    plate = input("Plate: ")
+    if is_valid(plate):
+        print("Valid")
+    else:
+        print("Invalid")
 
-    if calories is not None:
-        print(f"Calories: {calories}")
 
+def is_valid(s):
+    start_string = s[:2].isalpha()
+    has_6max = 2<= len(s) <= 6
+    is_alphanumetic = s.isalnum()
+    if not(start_string and has_6max and is_alphanumetic):
+           return False
+    
+    for x in range(len(s)):
+           if s[x].isdigit():
+                if s[x] == '0':
+                    return False
+                if not s[x:].isdigit():
+                     return False                    
+                break
 
-if __name__ == "__main__":
-    main()
+    
+    return True
 
+main()
