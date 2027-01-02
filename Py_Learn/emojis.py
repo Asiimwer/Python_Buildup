@@ -9,7 +9,7 @@ url = "https://emoji.family/api/emojis"
 response = requests.get(url, params={"search": search_term})
 data = response.json()
 
-if data:
+if data: 
     print(data[0]["emoji"])
 else: 
-    print("No emoji found")
+    print("No emoji found")  
